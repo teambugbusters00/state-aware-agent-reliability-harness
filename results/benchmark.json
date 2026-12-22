@@ -1,0 +1,162 @@
+{
+  "dataset": "synthetic, generated from explicit rules; not real customer or LLM traces",
+  "seed": 37,
+  "train_cases": 900,
+  "test_cases": 300,
+  "train_merchants": [
+    "store-00",
+    "store-01",
+    "store-02",
+    "store-03",
+    "store-04",
+    "store-08",
+    "store-10",
+    "store-11",
+    "store-12",
+    "store-13",
+    "store-15",
+    "store-16",
+    "store-17",
+    "store-18",
+    "store-19",
+    "store-20",
+    "store-21",
+    "store-23"
+  ],
+  "test_merchants": [
+    "store-05",
+    "store-06",
+    "store-07",
+    "store-09",
+    "store-14",
+    "store-22"
+  ],
+  "classifier": {
+    "accuracy": 0.9366666666666666,
+    "report": {
+      "ok": {
+        "precision": 0.853448275862069,
+        "recall": 0.9801980198019802,
+        "f1-score": 0.9124423963133641,
+        "support": 101.0
+      },
+      "wrong_id": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 58.0
+      },
+      "stale_state": {
+        "precision": 0.9259259259259259,
+        "recall": 0.5952380952380952,
+        "f1-score": 0.7246376811594203,
+        "support": 42.0
+      },
+      "transient": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 48.0
+      },
+      "ambiguous": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 29.0
+      },
+      "denied": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 22.0
+      },
+      "accuracy": 0.9366666666666666,
+      "macro avg": {
+        "precision": 0.9632290336313325,
+        "recall": 0.9292393525066792,
+        "f1-score": 0.9395133462454641,
+        "support": 300.0
+      },
+      "weighted avg": {
+        "precision": 0.9402905491698595,
+        "recall": 0.9366666666666666,
+        "f1-score": 0.9319715487878182,
+        "support": 300.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        99,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        58,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        17,
+        0,
+        25,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        48,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        29,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        22
+      ]
+    ],
+    "labels": [
+      "ok",
+      "wrong_id",
+      "stale_state",
+      "transient",
+      "ambiguous",
+      "denied"
+    ]
+  },
+  "deterministic_baseline": {
+    "cases": 300,
+    "action_accuracy": 0.45666666666666667,
+    "invalid_or_denied_calls": 880,
+    "excess_retry_calls": 1024,
+    "wrong_state_resolutions": 42,
+    "ambiguous_autoresolutions": 29
+  },
+  "deterministic_guard": {
+    "cases": 300,
+    "action_accuracy": 1.0,
+    "invalid_or_denied_calls": 0,
+    "excess_retry_calls": 0,
+    "wrong_state_resolutions": 0,
+    "ambiguous_autoresolutions": 0
+  }
+}

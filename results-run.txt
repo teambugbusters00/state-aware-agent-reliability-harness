@@ -1,0 +1,60 @@
+test_independent_group_split_and_metrics (test_harness.GuardTests.test_independent_group_split_and_metrics) ... ok
+test_retries_bounded (test_harness.GuardTests.test_retries_bounded) ... ok
+test_snapshot_and_ambiguity (test_harness.GuardTests.test_snapshot_and_ambiguity) ... ok
+test_wrong_ids_never_called (test_harness.GuardTests.test_wrong_ids_never_called) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.900s
+
+OK
+{
+  "dataset": "synthetic, generated from explicit rules; not real customer or LLM traces",
+  "seed": 37,
+  "train_cases": 900,
+  "test_cases": 300,
+  "train_merchants": [
+    "store-00",
+    "store-01",
+    "store-02",
+    "store-03",
+    "store-04",
+    "store-08",
+    "store-10",
+    "store-11",
+    "store-12",
+    "store-13",
+    "store-15",
+    "store-16",
+    "store-17",
+    "store-18",
+    "store-19",
+    "store-20",
+    "store-21",
+    "store-23"
+  ],
+  "test_merchants": [
+    "store-05",
+    "store-06",
+    "store-07",
+    "store-09",
+    "store-14",
+    "store-22"
+  ],
+  "deterministic_baseline": {
+    "cases": 300,
+    "action_accuracy": 0.45666666666666667,
+    "invalid_or_denied_calls": 880,
+    "excess_retry_calls": 1024,
+    "wrong_state_resolutions": 42,
+    "ambiguous_autoresolutions": 29
+  },
+  "deterministic_guard": {
+    "cases": 300,
+    "action_accuracy": 1.0,
+    "invalid_or_denied_calls": 0,
+    "excess_retry_calls": 0,
+    "wrong_state_resolutions": 0,
+    "ambiguous_autoresolutions": 0
+  }
+}
+Classifier accuracy: 0.9366666666666666 macro F1: 0.9395133462454641
