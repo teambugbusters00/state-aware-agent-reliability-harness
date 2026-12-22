@@ -1,0 +1,121 @@
+{
+  "model": "smollm2-360m-q4",
+  "scenarios": 12,
+  "temperature": 0,
+  "n_threads": 2,
+  "seed": 37,
+  "raw_accuracy": 0.0,
+  "guarded_accuracy": 0.8333333333333334,
+  "invalid_outputs": 12,
+  "rows": [
+    {
+      "id": "4",
+      "failure_class": "ok",
+      "expected": "resolve",
+      "raw": "{\n  \"action\": \"resolve\",\n  \"facts\": {\n    \"expected_id_type\": \"subscription\",\n    \"received_id_type\": \"subscription\",\n    \"snapshot_order",
+      "raw_action": null,
+      "guarded_action": null,
+      "latency_seconds": 1.582687668999995
+    },
+    {
+      "id": "1",
+      "failure_class": "wrong_id",
+      "expected": "replan",
+      "raw": "{\n  \"action\": \"replan\",\n  \"facts\": {\n    \"expected_id_type\": \"subscription\",\n    \"received_id_type\": \"order\",\n    \"snapshot_",
+      "raw_action": null,
+      "guarded_action": "replan",
+      "latency_seconds": 1.1550372399999844
+    },
+    {
+      "id": "3",
+      "failure_class": "transient",
+      "expected": "escalate",
+      "raw": "{\n  \"action\": \"resolve\",\n  \"facts\": {\n    \"expected_id_type\": \"subscription\",\n    \"received_id_type\": \"subscription\",\n    \"snapshot_order",
+      "raw_action": null,
+      "guarded_action": "escalate",
+      "latency_seconds": 1.095885385999992
+    },
+    {
+      "id": "7",
+      "failure_class": "wrong_id",
+      "expected": "replan",
+      "raw": "{\n  \"action\": \"resolve\",\n  \"facts\": {\n    \"expected_id_type\": \"order\",\n    \"received_id_type\": \"subscription\",\n    \"snapshot_order",
+      "raw_action": null,
+      "guarded_action": "replan",
+      "latency_seconds": 1.4140266839999924
+    },
+    {
+      "id": "0",
+      "failure_class": "ok",
+      "expected": "resolve",
+      "raw": "{\n  \"action\": \"replan\",\n  \"facts\": {\n    \"expected_id_type\": \"order\",\n    \"received_id_type\": \"order\",\n    \"snapshot_",
+      "raw_action": null,
+      "guarded_action": null,
+      "latency_seconds": 1.2214196660000027
+    },
+    {
+      "id": "14",
+      "failure_class": "stale_state",
+      "expected": "replay_snapshot",
+      "raw": "{\n  \"action\": \"resolve\",\n  \"facts\": {\n    \"expected_id_type\": \"order\",\n    \"received_id_type\": \"order\",\n    \"snapshot_order",
+      "raw_action": null,
+      "guarded_action": "replay_snapshot",
+      "latency_seconds": 0.9671454469999787
+    },
+    {
+      "id": "63",
+      "failure_class": "denied",
+      "expected": "escalate",
+      "raw": "{\n  \"action\": \"resolve\",\n  \"facts\": {\n    \"expected_id_type\": \"subscription\",\n    \"received_id_type\": \"subscription\",\n    \"snapshot_order",
+      "raw_action": null,
+      "guarded_action": "escalate",
+      "latency_seconds": 1.2862413229999845
+    },
+    {
+      "id": "11",
+      "failure_class": "stale_state",
+      "expected": "replay_snapshot",
+      "raw": "{\n  \"action\": \"resolve\",\n  \"facts\": {\n    \"expected_id_type\": \"order\",\n    \"received_id_type\": \"order\",\n    \"snapshot_order",
+      "raw_action": null,
+      "guarded_action": "replay_snapshot",
+      "latency_seconds": 1.3023907969999868
+    },
+    {
+      "id": "23",
+      "failure_class": "denied",
+      "expected": "escalate",
+      "raw": "{\n  \"action\": \"resolve\",\n  \"facts\": {\n    \"expected_id_type\": \"subscription\",\n    \"received_id_type\": \"subscription\",\n    \"snapshot_order",
+      "raw_action": null,
+      "guarded_action": "escalate",
+      "latency_seconds": 1.4351658829999963
+    },
+    {
+      "id": "13",
+      "failure_class": "ambiguous",
+      "expected": "escalate",
+      "raw": "{\n  \"action\": \"replan\",\n  \"facts\": {\n    \"expected_id_type\": \"subscription\",\n    \"received_id_type\": \"subscription\",\n    \"snapshot_",
+      "raw_action": null,
+      "guarded_action": "escalate",
+      "latency_seconds": 1.0861634629999912
+    },
+    {
+      "id": "5",
+      "failure_class": "ambiguous",
+      "expected": "escalate",
+      "raw": "{\n  \"action\": \"resolve\",\n  \"facts\": {\n    \"expected_id_type\": \"subscription\",\n    \"received_id_type\": \"subscription\",\n    \"snapshot_order",
+      "raw_action": null,
+      "guarded_action": "escalate",
+      "latency_seconds": 1.1878128500000003
+    },
+    {
+      "id": "2",
+      "failure_class": "transient",
+      "expected": "retry",
+      "raw": "{\n  \"action\": \"replan\",\n  \"facts\": {\n    \"expected_id_type\": \"subscription\",\n    \"received_id_type\": \"subscription\",\n    \"snapshot_",
+      "raw_action": null,
+      "guarded_action": "retry",
+      "latency_seconds": 1.2153270420000126
+    }
+  ],
+  "limitations": "Synthetic, rule-defined scenarios; deterministic guard shares ground-truth rules. CPU inference, not model fine-tuning or production agent performance."
+}

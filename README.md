@@ -58,9 +58,9 @@ Raw predictions and guarded decisions are reported separately. ### Measured prel
 | Model | Cases | Raw action accuracy | Guarded action accuracy |
 |---|---:|---:|---:|
 | [Qwen2.5-0.5B-Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) | 12 | 2/12 (16.67%) | 10/12 (83.33%) |
-| [SmolLM2-360M-Instruct Q4_K_M](https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF) | incomplete | Not reported | Not reported |
+| [SmolLM2-360M-Instruct Q4_K_M](https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF) | 12 | 0/12 (0.00%) | 10/12 (83.33%) |
 
-Actual CPU inference using `local_llm_benchmark.py`: two cases per failure class, scenario seed 91, shuffle seed 92, model seed 37, temperature 0, two threads, 40-token generation limit. Qwen produced zero unparseable outputs; it selected replan too often, including in both normal cases. The guard corrected ten fault cases but did not override a normal-case decision. The accuracy improvement is a rule-based construction check on a tiny synthetic sample; it is neither a training result nor independent production evidence. The cloud session interrupted the SmolLM run, so no second-model accuracy is claimed.
+Actual CPU inference using `local_llm_benchmark.py`: two cases per failure class, scenario seed 91, shuffle seed 92, model seed 37, temperature 0, two threads, 40-token generation limit. Qwen produced zero unparseable outputs; it selected replan too often, including in both normal cases. The guard corrected ten fault cases but did not override a normal-case decision. The accuracy improvement is a rule-based construction check on a tiny synthetic sample; it is neither a training result nor independent production evidence. SmolLM emitted an extra `facts` object and exceeded the 40-token cap in all 12 cases, so no complete parseable action was accepted. That 0% strict protocol score measures output validity as well as action selection, not general reasoning capability. The guard corrected ten fault cases without repairing either model's two normal-case outputs. Both models were rerun on the same CPU environment with identical case IDs and settings after an initial interruption. Raw responses, parsed decisions, expected actions and times are in [Qwen report](results/llm-qwen2.5-0.5b-q4.json) and [SmolLM report](results/llm-smollm2-360m-q4.json). Next: measure grammar-constrained decoding, a fail-closed invalid-output policy, independent scenario authorship and a full state/tool simulator.
 
 ### Separate retail intent classifier (22 December 2026)
 
@@ -73,7 +73,7 @@ Actual CPU inference using `local_llm_benchmark.py`: two cases per failure class
 | Macro-F1 | 99.709% |
 | Majority baseline | 2.266% |
 
-The results use the public Bitext dataset with exact normalized text deduplication and a stratified split. Template/paraphrase overlap may remain; this is not agent resolution accuracy. Values above are transcribed from the observed completed run logs; the runtime's local raw report files were lost during cloud recycling. Reproduce with the included scripts and corpus to regenerate full reports.
+The results use the public Bitext dataset with exact normalized text deduplication and a stratified split. Template/paraphrase overlap may remain; this is not agent resolution accuracy. Intent-router values above are transcribed from the observed completed run log; its local detailed report was lost during cloud recycling. Reproduce with the included script and corpus to regenerate that report. The two LLM reports were regenerated and are preserved in this repository.
 
 For GGUF inference after installing a compatible CPU build of `llama-cpp-python`, run:
 ```bash

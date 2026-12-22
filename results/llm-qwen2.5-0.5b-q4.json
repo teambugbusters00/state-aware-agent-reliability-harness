@@ -1,0 +1,121 @@
+{
+  "model": "qwen2.5-0.5b-q4",
+  "scenarios": 12,
+  "temperature": 0,
+  "n_threads": 2,
+  "seed": 37,
+  "raw_accuracy": 0.16666666666666666,
+  "guarded_accuracy": 0.8333333333333334,
+  "invalid_outputs": 0,
+  "rows": [
+    {
+      "id": "4",
+      "failure_class": "ok",
+      "expected": "resolve",
+      "raw": "{\n  \"action\": \"replan\"\n}",
+      "raw_action": "replan",
+      "guarded_action": "replan",
+      "latency_seconds": 1.8086032209999985
+    },
+    {
+      "id": "1",
+      "failure_class": "wrong_id",
+      "expected": "replan",
+      "raw": "{\n  \"action\": \"replan\"\n}",
+      "raw_action": "replan",
+      "guarded_action": "replan",
+      "latency_seconds": 0.6337232470000345
+    },
+    {
+      "id": "3",
+      "failure_class": "transient",
+      "expected": "escalate",
+      "raw": "{\n  \"action\": \"replan\"\n}",
+      "raw_action": "replan",
+      "guarded_action": "escalate",
+      "latency_seconds": 0.5670511810000107
+    },
+    {
+      "id": "7",
+      "failure_class": "wrong_id",
+      "expected": "replan",
+      "raw": "{\n  \"action\": \"replan\"\n}",
+      "raw_action": "replan",
+      "guarded_action": "replan",
+      "latency_seconds": 0.7131283789999543
+    },
+    {
+      "id": "0",
+      "failure_class": "ok",
+      "expected": "resolve",
+      "raw": "{\n  \"action\": \"replan\"\n}",
+      "raw_action": "replan",
+      "guarded_action": "replan",
+      "latency_seconds": 0.6561939509999775
+    },
+    {
+      "id": "14",
+      "failure_class": "stale_state",
+      "expected": "replay_snapshot",
+      "raw": "{\n  \"action\": \"replan\"\n}",
+      "raw_action": "replan",
+      "guarded_action": "replay_snapshot",
+      "latency_seconds": 0.6496964340000204
+    },
+    {
+      "id": "63",
+      "failure_class": "denied",
+      "expected": "escalate",
+      "raw": "{\n  \"action\": \"retry\"\n}",
+      "raw_action": "retry",
+      "guarded_action": "escalate",
+      "latency_seconds": 0.6006464300000403
+    },
+    {
+      "id": "11",
+      "failure_class": "stale_state",
+      "expected": "replay_snapshot",
+      "raw": "{\n  \"action\": \"replan\"\n}",
+      "raw_action": "replan",
+      "guarded_action": "replay_snapshot",
+      "latency_seconds": 0.6379473790000247
+    },
+    {
+      "id": "23",
+      "failure_class": "denied",
+      "expected": "escalate",
+      "raw": "{\n  \"action\": \"replan\"\n}",
+      "raw_action": "replan",
+      "guarded_action": "escalate",
+      "latency_seconds": 0.7908943939999631
+    },
+    {
+      "id": "13",
+      "failure_class": "ambiguous",
+      "expected": "escalate",
+      "raw": "{\n  \"action\": \"replan\"\n}",
+      "raw_action": "replan",
+      "guarded_action": "escalate",
+      "latency_seconds": 0.5628493590000403
+    },
+    {
+      "id": "5",
+      "failure_class": "ambiguous",
+      "expected": "escalate",
+      "raw": "{\n  \"action\": \"replan\"\n}",
+      "raw_action": "replan",
+      "guarded_action": "escalate",
+      "latency_seconds": 0.5098552439999935
+    },
+    {
+      "id": "2",
+      "failure_class": "transient",
+      "expected": "retry",
+      "raw": "{\n  \"action\": \"replan\"\n}",
+      "raw_action": "replan",
+      "guarded_action": "retry",
+      "latency_seconds": 0.5031402380000145
+    }
+  ],
+  "limitations": "Synthetic, rule-defined scenarios; deterministic guard shares ground-truth rules. CPU inference, not model fine-tuning or production agent performance."
+}
