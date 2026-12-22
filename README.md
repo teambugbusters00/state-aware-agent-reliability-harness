@@ -81,3 +81,6 @@ python local_llm_benchmark.py --path /path/to/model.gguf --name qwen2.5-0.5b-q4 
 python local_llm_benchmark.py --path /path/to/second-model.gguf --name smollm2-360m-q4 --per-class 2
 ```
 
+## Résumé
+
+[![View Résumé](https://img.shields.io/badge/View%20R%C3%A9sum%C3%A9-PDF-2563EB?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1miV0ZnqbwMaiN1FPqzCwEp2s_US2GP-A/view?usp=drivesdk)
