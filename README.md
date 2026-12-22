@@ -7,7 +7,17 @@ Can a typed tool guard and frozen-state replay prevent retries against invalid i
 
 Sources: [invalid repeated tool call](https://www.linkedin.com/posts/kaushikbarodiya_why-did-our-ai-just-retry-the-same-failed-activity-7465227790431350784-ZIos), [historical ticket replay](https://www.linkedin.com/posts/kaushikbarodiya_we-tested-our-ai-agent-against-500-real-customer-activity-7503301168098508800-or2S), [resolution over deflection](https://kim.cc/blog/ticket-deflection/).
 
-The project combines concepts from AutoHF (validation and bounded recovery) and resource_limited_subprocess (controlled held-out evaluation). All data here is generated; no real customer data, no live refunds, no external API calls, no LLM fine-tuning.
+The project combines concepts from AutoHF (validation and bounded recovery) and resource_limited_subprocess (controlled held-out evaluation). The failure fixtures are synthetic and the separate retail intent corpus is openly published hybrid synthetic text; neither contains Kim customer tickets. No live refunds, no external API calls or LLM fine-tuning.
+
+## Engineering sources and implementation mapping
+
+| Public source | Problem described | Implemented in this independent prototype |
+|---|---|---|
+| [Kaushik Barodiya: repeated failed tool calls](https://www.linkedin.com/posts/kaushikbarodiya_why-did-our-ai-just-retry-the-same-failed-activity-7465227790431350784-ZIos) | An order identifier was confused with a subscription identifier; the same failure was retried eleven times. | [harness.py](harness.py): typed identifier check returns `replan` with zero simulated calls; transient errors have a three-attempt ceiling; denied calls escalate. |
+| [Kaushik Barodiya: historical ticket replay](https://www.linkedin.com/posts/kaushikbarodiya_we-tested-our-ai-agent-against-500-real-customer-activity-7503301168098508800-or2S) | Current order state may differ from the state at the time of a historical ticket, distorting evaluation. | [harness.py](harness.py): synthetic cases store both historical and current order/policy state; the guard recommends `replay_snapshot` on a mismatch. This is a decision-level simulator, not yet a full tool-execution snapshot store. |
+| [Kim.cc: ticket deflection](https://kim.cc/blog/ticket-deflection/) | Resolution quality matters more than merely avoiding human support. | [harness.py](harness.py): missing/conflicting fields and denied requests trigger escalation; confidence does not override safety constraints. [train_intent.py](train_intent.py) separately measures retail intent routing, not successful resolution. |
+
+The sources motivated this new prototype. The older AutoHF and resource-limited benchmark projects are relevant prior work, not claimed to have been derived from Kim's posts.
 
 ## Reproduce
 ```bash
@@ -43,4 +53,31 @@ The complete Bitext retail corpus (44,884 rows, 46 intents, CDLA-Sharing 1.0) is
 ```bash
 python llm_benchmark.py --endpoint http://127.0.0.1:8080/v1 --model qwen --per-class 4
 ```
-Raw predictions and guarded decisions are reported separately. The LLM experiment is not yet measured; the first verified numeric results above are conventional ML and deterministic simulation only.
+Raw predictions and guarded decisions are reported separately. ### Measured preliminary LLM run (22 December 2026)
+
+| Model | Cases | Raw action accuracy | Guarded action accuracy |
+|---|---:|---:|---:|
+| [Qwen2.5-0.5B-Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) | 12 | 2/12 (16.67%) | 10/12 (83.33%) |
+| [SmolLM2-360M-Instruct Q4_K_M](https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF) | incomplete | Not reported | Not reported |
+
+Actual CPU inference using `local_llm_benchmark.py`: two cases per failure class, scenario seed 91, shuffle seed 92, model seed 37, temperature 0, two threads, 40-token generation limit. Qwen produced zero unparseable outputs; it selected replan too often, including in both normal cases. The guard corrected ten fault cases but did not override a normal-case decision. The accuracy improvement is a rule-based construction check on a tiny synthetic sample; it is neither a training result nor independent production evidence. The cloud session interrupted the SmolLM run, so no second-model accuracy is claimed.
+
+### Separate retail intent classifier (22 December 2026)
+
+| Metric | Result |
+|---|---:|
+| Raw rows / deduplicated texts | 44,884 / 43,913 |
+| Training / held-out texts | 35,130 / 8,783 |
+| Intent classes | 46 |
+| TF-IDF + LinearSVC held-out accuracy | 99.704% |
+| Macro-F1 | 99.709% |
+| Majority baseline | 2.266% |
+
+The results use the public Bitext dataset with exact normalized text deduplication and a stratified split. Template/paraphrase overlap may remain; this is not agent resolution accuracy. Values above are transcribed from the observed completed run logs; the runtime's local raw report files were lost during cloud recycling. Reproduce with the included scripts and corpus to regenerate full reports.
+
+For GGUF inference after installing a compatible CPU build of `llama-cpp-python`, run:
+```bash
+python local_llm_benchmark.py --path /path/to/model.gguf --name qwen2.5-0.5b-q4 --per-class 2
+python local_llm_benchmark.py --path /path/to/second-model.gguf --name smollm2-360m-q4 --per-class 2
+```
+
